@@ -27,7 +27,7 @@ fn main() -> Result<()> {
             "-h" | "--help" => {
                 println!(
                     "usage: fbgraph-ui [--db graph.db] [--media <export dir>]\n\
-                     \x20      [--select <name>] [--open transcript|media]\n\n\
+                     \x20      [--select <name>] [--open transcript|media|video]\n\n\
                      --select picks a node by name; --open jumps straight into that\n\
                      node's conversation or media browser."
                 );

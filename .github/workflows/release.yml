@@ -79,9 +79,12 @@ jobs:
       - name: Bundle ffmpeg (Linux)
         if: runner.os == 'Linux'
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          URL=https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-lgpl.tar.xz
+          URL=$(./.github/resolve-ffmpeg.sh 'linux64-lgpl\.tar\.xz$')
+          echo "downloading $URL"
           curl -fsSL "$URL" -o ffmpeg.tar.xz
           tar -xf ffmpeg.tar.xz
           DIR=$(find . -maxdepth 1 -type d -name 'ffmpeg-*-linux64-lgpl' | head -1)
@@ -92,9 +95,12 @@ jobs:
       - name: Bundle ffmpeg (Windows)
         if: runner.os == 'Windows'
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          URL=https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl.zip
+          URL=$(./.github/resolve-ffmpeg.sh 'win64-lgpl\.zip$')
+          echo "downloading $URL"
           curl -fsSL "$URL" -o ffmpeg.zip
           unzip -q ffmpeg.zip
           DIR=$(find . -maxdepth 1 -type d -name 'ffmpeg-*-win64-lgpl' | head -1)
