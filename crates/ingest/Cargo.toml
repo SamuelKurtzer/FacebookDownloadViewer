@@ -1,0 +1,17 @@
+[package]
+name = "fbgraph-ingest"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "fbgraph-ingest"
+path = "src/main.rs"
+
+[dependencies]
+fbgraph-core.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+rayon.workspace = true
+walkdir.workspace = true

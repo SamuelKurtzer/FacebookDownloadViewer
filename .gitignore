@@ -1,0 +1,16 @@
+# The Facebook export itself. Never commit any of this — it is tens of gigabytes of
+# private data, including other people's messages and photos.
+*.zip
+/export/
+/graph.db
+/graph.db-journal
+/graph.db-wal
+
+# Build output
+/target/
+
+# Editor / OS noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
