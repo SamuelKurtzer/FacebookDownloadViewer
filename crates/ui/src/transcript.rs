@@ -132,7 +132,7 @@ pub fn summarise_reactions(row: &Row) -> Vec<(String, usize, String)> {
             (e, who.len(), who.join(", "))
         })
         .collect();
-    out.sort_by(|a, b| b.1.cmp(&a.1));
+    out.sort_by_key(|(_, count, _)| std::cmp::Reverse(*count));
     out
 }
 

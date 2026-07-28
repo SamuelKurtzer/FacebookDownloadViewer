@@ -324,13 +324,13 @@ impl Lightbox {
                         ui.painter().rect_stroke(
                             cell.expand(2.0),
                             4.0,
-                            Stroke::new(2.0, Color32::from_rgb(0xf0, 0xc8, 0x70)),
+                            Stroke::new(2.0_f32, Color32::from_rgb(0xf0, 0xc8, 0x70)),
                         );
                     } else if resp.hovered() {
                         ui.painter().rect_stroke(
                             cell.expand(1.0),
                             4.0,
-                            Stroke::new(1.0, Color32::from_gray(120)),
+                            Stroke::new(1.0_f32, Color32::from_gray(120)),
                         );
                     }
                     if resp.clicked() {

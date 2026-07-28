@@ -1058,7 +1058,7 @@ impl App {
                     ui.painter().rect_stroke(
                         band,
                         3.0,
-                        Stroke::new(1.0, Color32::from_rgb(0xf0, 0xc8, 0x70)),
+                        Stroke::new(1.0_f32, Color32::from_rgb(0xf0, 0xc8, 0x70)),
                     );
                     if t.scroll_pending {
                         ui.scroll_to_rect(band, Some(egui::Align::Center));
@@ -1231,9 +1231,9 @@ impl App {
                 }
                 painter.circle_filled(sp, r, c);
                 if Some(id) == self.selected {
-                    painter.circle_stroke(sp, r + 3.0, Stroke::new(2.0, Color32::WHITE));
+                    painter.circle_stroke(sp, r + 3.0, Stroke::new(2.0_f32, Color32::WHITE));
                 } else if Some(id) == self.hovered {
-                    painter.circle_stroke(sp, r + 2.0, Stroke::new(1.5, Color32::LIGHT_GRAY));
+                    painter.circle_stroke(sp, r + 2.0, Stroke::new(1.5_f32, Color32::LIGHT_GRAY));
                 }
             }
 
